@@ -1,4 +1,4 @@
-API ID,Method,Endpoint,Controller,Service,Repository,Request DTO,Response DTO,Security,Tests,Status
+﻿API ID,Method,Endpoint,Controller,Service,Repository,Request DTO,Response DTO,Security,Tests,Status
 API-001,IMPLEMENTED
 API-002,IMPLEMENTED
 API-003,IMPLEMENTED
@@ -6,16 +6,16 @@ API-004,IMPLEMENTED
 API-005,IMPLEMENTED
 API-006,IMPLEMENTED
 API-007,,,,,,,,,,Not Started
-API-008,,,,,,,,,,Not Started
+API-008,,,,,,,,,,IMPLEMENTED
 API-009,IMPLEMENTED
-API-010,,,,,,,,,,Implemented
-API-011,,,,,,,,,,Implemented
-API-012,,,,,,,,,,Implemented
-API-013,,,,,,,,,,Not Started
-API-014,,,,,,,,,,Not Started
-API-015,,,,,,,,,,Not Started
-API-016,,,,,,,,,,Not Started
-API-017,,,,,,,,,,Not Started
+API-010,,,,,,,,,,IMPLEMENTED
+API-011,,,,,,,,,,IMPLEMENTED
+API-012,,,,,,,,,,IMPLEMENTED
+API-013,,,,,,,,,,IMPLEMENTED
+API-014,,,,,,,,,,IMPLEMENTED
+API-015,,,,,,,,,,IMPLEMENTED
+API-016,,,,,,,,,,IMPLEMENTED
+API-017,,,,,,,,,,IMPLEMENTED
 API-018,,,,,,,,,,Not Started
 API-019,IMPLEMENTED
 API-020,IMPLEMENTED
@@ -39,67 +39,67 @@ API-037,,,,,,,,,,Not Started
 API-038,,,,,,,,,,Not Started
 API-039,,,,,,,,,,Not Started
 API-040,,,,,,,,,,Not Started
-API-041,,,,,,,,,,Not Started
-API-042,,,,,,,,,,Not Started
-API-043,,,,,,,,,,Not Started
-API-044,,,,,,,,,,Not Started
-API-045,,,,,,,,,,Not Started
-API-046,,,,,,,,,,Not Started
-API-047,,,,,,,,,,Not Started
-API-048,,,,,,,,,,Not Started
-API-049,,,,,,,,,,Not Started
-API-050,,,,,,,,,,In Progress
-API-051,,,,,,,,,,In Progress
-API-052,,,,,,,,,,In Progress
-API-053,,,,,,,,,,In Progress
-API-054,,,,,,,,,,In Progress
-API-055,,,,,,,,,,Not Started
-API-056,,,,,,,,,,Not Started
-API-057,,,,,,,,,,Not Started
-API-058,,,,,,,,,,Not Started
-API-059,,,,,,,,,,Not Started
-API-060,,,,,,,,,,Not Started
-API-061,,,,,,,,,,Not Started
-API-062,,,,,,,,,,Not Started
+API-041,,,,,,,,,,IMPLEMENTED
+API-042,,,,,,,,,,IMPLEMENTED
+API-043,,,,,,,,,,IMPLEMENTED
+API-044,,,,,,,,,,IMPLEMENTED
+API-045,,,,,,,,,,IMPLEMENTED
+API-046,,,,,,,,,,IMPLEMENTED
+API-047,,,,,,,,,,IMPLEMENTED
+API-048,,,,,,,,,,IMPLEMENTED
+API-049,,,,,,,,,,IMPLEMENTED
+API-050,,,,,,,,,,IMPLEMENTED
+API-051,,,,,,,,,,IMPLEMENTED
+API-052,,,,,,,,,,IMPLEMENTED
+API-053,,,,,,,,,,IMPLEMENTED
+API-054,,,,,,,,,,IMPLEMENTED
+API-055,,,,,,,,,,IMPLEMENTED
+API-056,,,,,,,,,,IMPLEMENTED
+API-057,,,,,,,,,,IMPLEMENTED
+API-058,,,,,,,,,,IMPLEMENTED
+API-059,,,,,,,,,,IMPLEMENTED
+API-060,,,,,,,,,,IMPLEMENTED
+API-061,,,,,,,,,,IMPLEMENTED
+API-062,,,,,,,,,,IMPLEMENTED
 API-063,,,,,,,,,,Not Started
 API-064,,,,,,,,,,Not Started
-API-065,,,,,,,,,,Not Started
+API-065,,,,,,,,,,IMPLEMENTED
 API-066,,,,,,,,,,Not Started
 API-067,IMPLEMENTED
 API-068,IMPLEMENTED
 API-069,IMPLEMENTED
-API-070,,,,,,,,,,Not Started
-API-071,,,,,,,,,,Not Started
+API-070,,,,,,,,,,IMPLEMENTED
+API-071,,,,,,,,,,IMPLEMENTED
 API-072,IMPLEMENTED
 API-073,,,,,,,,,,Not Started
-API-074,,,,,,,,,,Partially Implemented
-API-075,,,,,,,,,,Partially Implemented
-API-076,,,,,,,,,,Partially Implemented
-API-077,,,,,,,,,,Partially Implemented
-API-078,,,,,,,,,,Partially Implemented
-API-079,,,,,,,,,,Not Started
-API-080,,,,,,,,,,Not Started
-API-081,,,,,,,,,,Not Started
-API-082,,,,,,,,,,Not Started
-API-083,,,,,,,,,,Not Started
-API-084,,,,,,,,,,Not Started
-API-085,,,,,,,,,,Not Started
-API-086,,,,,,,,,,Not Started
-API-087,,,,,,,,,,Not Started
-API-088,,,,,,,,,,Not Started
-API-089,,,,,,,,,,Not Started
-API-090,,,,,,,,,,Not Started
-API-091,,,,,,,,,,Not Started
-API-092,,,,,,,,,,Not Started
-API-093,,,,,,,,,,Not Started
-API-094,,,,,,,,,,Not Started
+API-074,,,,,,,,,,IMPLEMENTED
+API-075,,,,,,,,,,IMPLEMENTED
+API-076,,,,,,,,,,IMPLEMENTED
+API-077,,,,,,,,,,IMPLEMENTED
+API-078,,,,,,,,,,IMPLEMENTED
+API-079,,,,,,,,,,IMPLEMENTED
+API-080,,,,,,,,,,IMPLEMENTED
+API-081,,,,,,,,,,IMPLEMENTED
+API-082,,,,,,,,,,IMPLEMENTED
+API-083,,,,,,,,,,IMPLEMENTED
+API-084,,,,,,,,,,IMPLEMENTED
+API-085,,,,,,,,,,IMPLEMENTED
+API-086,,,,,,,,,,IMPLEMENTED
+API-087,,,,,,,,,,IMPLEMENTED
+API-088,,,,,,,,,,IMPLEMENTED
+API-089,,,,,,,,,,IMPLEMENTED
+API-090,,,,,,,,,,IMPLEMENTED
+API-091,,,,,,,,,,IMPLEMENTED
+API-092,,,,,,,,,,IMPLEMENTED
+API-093,,,,,,,,,,IMPLEMENTED
+API-094,,,,,,,,,,IMPLEMENTED
 API-095,,,,,,,,,,Not Started
 API-096,,,,,,,,,,Not Started
 API-097,,,,,,,,,,Not Started
 API-098,,,,,,,,,,Not Started
 API-099,,,,,,,,,,Not Started
-API-100,,,,,,,,,,Not Started
-API-101,,,,,,,,,,Not Started
+API-100,,,,,,,,,,IMPLEMENTED
+API-101,,,,,,,,,,IMPLEMENTED
 API-102,,,,,,,,,,Not Started
 API-103,,,,,,,,,,Not Started
 API-104,,,,,,,,,,Not Started
@@ -110,17 +110,17 @@ API-108,IMPLEMENTED
 API-109,IMPLEMENTED
 API-110,IMPLEMENTED
 API-111,,,,,,,,,,Not Started
-API-112,,,,,,,,,,Not Started
-API-113,,,,,,,,,,Not Started
-API-114,,,,,,,,,,Not Started
-API-115,,,,,,,,,,Not Started
-API-116,,,,,,,,,,Not Started
-API-117,,,,,,,,,,Not Started
+API-112,,,,,,,,,,IMPLEMENTED
+API-113,,,,,,,,,,IMPLEMENTED
+API-114,,,,,,,,,,IMPLEMENTED
+API-115,,,,,,,,,,IMPLEMENTED
+API-116,,,,,,,,,,IMPLEMENTED
+API-117,,,,,,,,,,IMPLEMENTED
 API-118,,,,,,,,,,Not Started
 API-119,,,,,,,,,,Not Started
-API-120,,,,,,,,,,Not Started
-API-121,,,,,,,,,,Not Started
-API-122,,,,,,,,,,Not Started
+API-120,,,,,,,,,,IMPLEMENTED
+API-121,,,,,,,,,,IMPLEMENTED
+API-122,,,,,,,,,,IMPLEMENTED
 API-123,,,,,,,,,,Not Started
 API-124,,,,,,,,,,Not Started
 API-125,IMPLEMENTED
@@ -136,25 +136,25 @@ API-134,IMPLEMENTED
 API-135,IMPLEMENTED
 API-136,IMPLEMENTED
 API-137,,,,,,,,,,Not Started
-API-138,,,,,,,,,,Not Started
-API-139,,,,,,,,,,Not Started
-API-140,,,,,,,,,,Not Started
-API-141,,,,,,,,,,Not Started
-API-142,,,,,,,,,,Not Started
-API-143,,,,,,,,,,Not Started
-API-144,,,,,,,,,,Not Started
-API-145,,,,,,,,,,Not Started
-API-146,,,,,,,,,,Not Started
-API-147,,,,,,,,,,Not Started
-API-148,,,,,,,,,,Not Started
-API-149,,,,,,,,,,Not Started
-API-150,,,,,,,,,,Not Started
-API-151,,,,,,,,,,Not Started
-API-152,,,,,,,,,,Not Started
-API-153,,,,,,,,,,Not Started
-API-154,,,,,,,,,,Not Started
-API-155,,,,,,,,,,Not Started
-API-156,,,,,,,,,,Not Started
+API-138,,,,,,,,,,IMPLEMENTED
+API-139,,,,,,,,,,IMPLEMENTED
+API-140,,,,,,,,,,IMPLEMENTED
+API-141,,,,,,,,,,IMPLEMENTED
+API-142,,,,,,,,,,IMPLEMENTED
+API-143,,,,,,,,,,IMPLEMENTED
+API-144,,,,,,,,,,IMPLEMENTED
+API-145,,,,,,,,,,IMPLEMENTED
+API-146,,,,,,,,,,IMPLEMENTED
+API-147,,,,,,,,,,IMPLEMENTED
+API-148,,,,,,,,,,IMPLEMENTED
+API-149,,,,,,,,,,IMPLEMENTED
+API-150,,,,,,,,,,IMPLEMENTED
+API-151,,,,,,,,,,IMPLEMENTED
+API-152,,,,,,,,,,IMPLEMENTED
+API-153,,,,,,,,,,IMPLEMENTED
+API-154,,,,,,,,,,IMPLEMENTED
+API-155,,,,,,,,,,IMPLEMENTED
+API-156,,,,,,,,,,IMPLEMENTED
 API-157,,,,,,,,,,Not Started
 API-158,,,,,,,,,,Not Started
 API-159,,,,,,,,,,Not Started
@@ -173,19 +173,19 @@ API-171,IMPLEMENTED
 API-172,,,,,,,,,,Not Started
 API-173,,,,,,,,,,Not Started
 API-174,,,,,,,,,,Not Started
-API-175,,,,,,,,,,Not Started
-API-176,,,,,,,,,,Not Started
-API-177,,,,,,,,,,Not Started
-API-178,,,,,,,,,,Not Started
-API-179,,,,,,,,,,Not Started
-API-180,,,,,,,,,,Not Started
-API-181,,,,,,,,,,Not Started
-API-182,,,,,,,,,,Not Started
-API-183,,,,,,,,,,Not Started
+API-175,,,,,,,,,,IMPLEMENTED
+API-176,,,,,,,,,,IMPLEMENTED
+API-177,,,,,,,,,,IMPLEMENTED
+API-178,,,,,,,,,,IMPLEMENTED
+API-179,,,,,,,,,,IMPLEMENTED
+API-180,,,,,,,,,,IMPLEMENTED
+API-181,,,,,,,,,,IMPLEMENTED
+API-182,,,,,,,,,,IMPLEMENTED
+API-183,,,,,,,,,,IMPLEMENTED
 API-184,,,,,,,,,,Not Started
-API-185,,,,,,,,,,Not Started
-API-186,,,,,,,,,,Not Started
-API-187,,,,,,,,,,Not Started
-API-188,,,,,,,,,,Not Started
-API-189,,,,,,,,,,Not Started
-API-190,,,,,,,,,,
+API-185,,,,,,,,,,IMPLEMENTED
+API-186,,,,,,,,,,IMPLEMENTED
+API-187,,,,,,,,,,IMPLEMENTED
+API-188,,,,,,,,,,IMPLEMENTED
+API-189,,,,,,,,,,IMPLEMENTED
+API-190,,,,,,,,,,IMPLEMENTED
