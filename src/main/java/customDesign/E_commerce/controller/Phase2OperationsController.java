@@ -7,6 +7,7 @@ import customDesign.E_commerce.entity.*;
 import customDesign.E_commerce.repository.BuyerOrderRepository;
 import customDesign.E_commerce.repository.ProductRepository;
 import customDesign.E_commerce.repository.UserRepository;
+import customDesign.E_commerce.repository.MarketplaceReviewRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,9 +27,10 @@ public class Phase2OperationsController {
     private final BuyerOrderRepository orders;
     private final ProductRepository products;
     private final UserRepository users;
+    private final MarketplaceReviewRepository reviews;
 
-    public Phase2OperationsController(BuyerOrderRepository orders, ProductRepository products, UserRepository users) {
-        this.orders = orders; this.products = products; this.users = users;
+    public Phase2OperationsController(BuyerOrderRepository orders, ProductRepository products, UserRepository users, MarketplaceReviewRepository reviews) {
+        this.orders = orders; this.products = products; this.users = users; this.reviews = reviews;
     }
 
     @PostMapping("/api/v1/buyer/payments/verify")
@@ -48,42 +50,34 @@ public class Phase2OperationsController {
         return new ApiResponse<>(true, Map.of("invoiceNo", "INV-2026-" + String.format("%04d", o.getId()), "url", "/invoices/" + o.getId() + ".pdf"));
     }
 
-    @PostMapping("/api/v1/buyer/coupons/validate")
-    @PreAuthorize("hasRole('BUYER')")
-    public ApiResponse<Map<String,Object>> validateCoupon(@RequestBody Map<String,Object> body) {
-        String code = body.get("code") == null ? "" : body.get("code").toString();
-        if (code.isBlank()) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Coupon code is required");
-        return new ApiResponse<>(true, Map.of("valid", true, "percent", 10, "discountAmount", BigDecimal.ZERO));
-    }
-
     @PostMapping("/api/v1/buyer/orders/{id}/review")
     @PreAuthorize("hasRole('BUYER')")
     public ResponseEntity<ApiResponse<Map<String,Object>>> review(@PathVariable Long id,
                                                                    @RequestBody Map<String,Object> body,
                                                                    Authentication auth) {
         orders.findByIdAndBuyerEmail(id, auth.getName()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
+        if (reviews.findByOrderId(id).isPresent()) throw new ResponseStatusException(HttpStatus.CONFLICT, "Review already submitted");
+        if (body.get("rating") == null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rating is required");
+        int rating;
+        try { rating = Integer.parseInt(body.get("rating").toString()); }
+        catch (NumberFormatException ex) { throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid rating"); }
+        if (rating < 1 || rating > 5) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Rating must be from 1 to 5");
+
+        MarketplaceReview review = new MarketplaceReview();
+        review.setOrderId(id);
+        review.setRating(rating);
+        review.setComment(body.get("comment") == null ? null : body.get("comment").toString());
+        review.setAuthorEmail(auth.getName());
+        review = reviews.save(review);
+
         Map<String,Object> data = new LinkedHashMap<>();
-        data.put("id", System.nanoTime()); data.put("orderId", id); data.put("rating", body.get("rating"));
-        data.put("comment", body.get("comment")); data.put("author", users.findByEmail(auth.getName()).map(User::getName).orElse("Buyer"));
-        data.put("createdAt", Instant.now());
+        data.put("id", review.getId());
+        data.put("orderId", id);
+        data.put("rating", rating);
+        data.put("comment", review.getComment());
+        data.put("author", users.findByEmail(auth.getName()).map(User::getName).orElse("Buyer"));
+        data.put("createdAt", review.getCreatedAt());
         return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true, data));
-    }
-
-    @PostMapping("/api/v1/buyer/orders/{id}/dispute")
-    @PreAuthorize("hasRole('BUYER')")
-    public ResponseEntity<ApiResponse<Map<String,Object>>> dispute(@PathVariable Long id,
-                                                                    @RequestBody Map<String,Object> body,
-                                                                    Authentication auth) {
-        orders.findByIdAndBuyerEmail(id, auth.getName()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
-        Map<String,Object> data = Map.of("id", System.nanoTime(), "orderId", id, "reason", body.getOrDefault("reason", "Dispute"), "status", "OPEN", "openedAt", Instant.now());
-        return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true, data));
-    }
-
-    @GetMapping("/api/v1/buyer/disputes")
-    @PreAuthorize("hasRole('BUYER')")
-    public PagedApiResponse<Map<String,Object>> disputes(@RequestParam(defaultValue="0") int page,
-                                                          @RequestParam(defaultValue="20") int size) {
-        return new PagedApiResponse<>(true, List.of(), new PageInfo(page, size, 0, 0));
     }
 
     @PutMapping("/api/v1/seller/listings/{id}/pause")
@@ -200,3 +194,4 @@ public class Phase2OperationsController {
         return ResponseEntity.status(HttpStatus.CREATED).body(new ApiResponse<>(true, data));
     }
 }
+

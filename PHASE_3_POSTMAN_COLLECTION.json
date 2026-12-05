@@ -1,0 +1,29 @@
+{
+  "info":{"name":"E-Commerce Phase 3","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "auth":{"type":"bearer","bearer":[{"key":"token","value":"{{accessToken}}","type":"string"}]},
+  "variable":[{"key":"baseUrl","value":"http://localhost:8080/api/v1"},{"key":"accessToken","value":""}],
+  "item":[
+    {"name":"Public Home","request":{"method":"GET","url":"{{baseUrl}}/public/home"}},
+    {"name":"Public Reviews","request":{"method":"GET","url":"{{baseUrl}}/public/reviews?page=0&size=20"}},
+    {"name":"Notifications","request":{"method":"GET","url":"{{baseUrl}}/notifications?unreadOnly=false&page=0&size=20"}},
+    {"name":"Wishlist List","request":{"method":"GET","url":"{{baseUrl}}/buyer/wishlist?page=0&size=20"}},
+    {"name":"Wishlist Add","request":{"method":"POST","url":"{{baseUrl}}/buyer/wishlist/88"}},
+    {"name":"Wishlist Remove","request":{"method":"DELETE","url":"{{baseUrl}}/buyer/wishlist/88"}},
+    {"name":"Submit Review","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"rating\":5,\"comment\":\"Beautiful work\",\"imageIds\":[101,102]}"},"url":"{{baseUrl}}/buyer/orders/1001/review"}},
+    {"name":"Open Dispute","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"reason\":\"Colour differs from the photo\",\"imageIds\":[101,102]}"},"url":"{{baseUrl}}/buyer/orders/1001/dispute"}},
+    {"name":"Buyer Disputes","request":{"method":"GET","url":"{{baseUrl}}/buyer/disputes?status=OPEN&page=0&size=20"}},
+    {"name":"Validate Coupon","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"code\":\"WELCOME10\",\"orderId\":1001}"},"url":"{{baseUrl}}/buyer/coupons/validate"}},
+    {"name":"Seller Review Reply","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"text\":\"Thank you, glad you liked it\"}"},"url":"{{baseUrl}}/seller/reviews/9/reply"}},
+    {"name":"Mediator Sales Report","request":{"method":"GET","url":"{{baseUrl}}/mediator/reports/sales?from=2026-12-01&to=2026-12-31&groupBy=day"}},
+    {"name":"Mediator Commission Report","request":{"method":"GET","url":"{{baseUrl}}/mediator/reports/commission?from=2026-12-01&to=2026-12-31"}},
+    {"name":"Admin Disputes","request":{"method":"GET","url":"{{baseUrl}}/admin/disputes?status=OPEN&page=0&size=20"}},
+    {"name":"Resolve Dispute","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"decision\":\"REFUND\",\"amount\":720,\"note\":\"Checked and verified\"}"},"url":"{{baseUrl}}/admin/disputes/4/resolve"}},
+    {"name":"Create Banner","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"title\":\"Wedding season\",\"imageId\":1,\"link\":\"/c/wedding\",\"startsAt\":\"2026-12-01T00:00:00Z\",\"endsAt\":\"2026-12-31T23:59:59Z\"}"},"url":"{{baseUrl}}/admin/banners"}},
+    {"name":"Create Coupon","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"code\":\"WELCOME10\",\"percent\":10,\"validTill\":\"2026-12-31\",\"maxUses\":500,\"minOrder\":500}"},"url":"{{baseUrl}}/admin/coupons"}},
+    {"name":"Admin Dashboard","request":{"method":"GET","url":"{{baseUrl}}/admin/dashboard?from=2026-12-01&to=2026-12-31"}},
+    {"name":"Admin Commission Report","request":{"method":"GET","url":"{{baseUrl}}/admin/reports/commission?from=2026-12-01&to=2026-12-31&groupBy=day"}},
+    {"name":"Admin Wholesale Orders","request":{"method":"GET","url":"{{baseUrl}}/admin/wholesale/orders?status=PAID&page=0&size=20"}},
+    {"name":"Wholesale Breakdown","request":{"method":"GET","url":"{{baseUrl}}/admin/wholesale/orders/5001/breakdown"}}
+  ]
+}
+

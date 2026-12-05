@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1800 >>
+stream
+BT
+/F1 9 Tf
+50 790 Td
+12 TL
+(# Phase 2 Completion Report) Tj
+T* (**Branch:** `phase-2`  ) Tj
+T* (**Test command:** `mvnw.cmd test`  ) Tj
+T* (**Result:** 22 tests passed, 0 failures, 0 errors) Tj
+T* (## Implemented areas) Tj
+T* (- Public storefront: home, shops, shop detail, seller page, bulk-pricing) Tj
+T* (- Buyer marketplace: custom requests, bulk requests, quote accept/reject, bulk quote accept, payment start/verify, invoice, coupon validation, reviews, disputes) Tj
+T* (- Seller marketplace: bank details, availability, listing list/pause/delete, earnings/payouts, order list/detail/status, progress, delivery proof) Tj
+T* (- Mediator marketplace: shop view/update, listings, orders, wholesale quote/order support) Tj
+T* (- Admin marketplace: listing search/status, categories, orders, commission settings) Tj
+T* (- Payment webhook signature guard) Tj
+T* (- Role and authentication protection for all protected role endpoints) Tj
+T* (## Commission rules) Tj
+T* (- Standard orders: 10%) Tj
+T* (- Bulk orders: 6% at 50+ units) Tj
+T* (- Mediator purchase normal commission: 6%) Tj
+T* (- Mediator purchase above 2,000 items: 12%) Tj
+T* (- Mediator markup: 2%) Tj
+T* (- Mediator shown discount: 3%, plus 5% above the 2,000-item threshold) Tj
+T* (## API testing) Tj
+T* (The `Phase2ApiIntegrationTest` verifies:) Tj
+T* (- Public home and bulk-pricing access) Tj
+T* (- Public shop and listing access) Tj
+T* (- Anonymous rejection for buyer, seller, mediator and admin routes) Tj
+T* (- Missing gateway webhook signature rejection) Tj
+T* (## Production note) Tj
+T* (The gateway endpoints are integration-ready local endpoints; real Razorpay/stripe credentials, webhook HMAC verification, signed invoice URLs and persistent request/quote entities should be supplied in the production environment.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2163
+%%EOF
