@@ -1,0 +1,683 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R ] /Count 11 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2610 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(E-COMMERCE COMPLETE API REQUEST / RESPONSE TESTING GUIDE) Tj
+T* (Base URL: http://localhost:8080) Tj
+T* (Swagger UI: http://localhost:8080/swagger-ui.html) Tj
+T* (OpenAPI JSON: http://localhost:8080/api-docs) Tj
+T* (Generated: 2026-12-05) Tj
+T* (LOGIN AND AUTHENTICATION) Tj
+T* (POST /api/v1/auth/login) Tj
+T* (Role: Public) Tj
+T* (Header: Content-Type: application/json) Tj
+T* (Request: {"email":"user@example.com","password":"Password123"}) Tj
+T* (Response: 200) Tj
+T* ({"success":true,"data":{"accessToken":"...","refreshToken":"...","tokenType":"Bearer","expiresIn":900,"user":{"id":1,"name":"User","role":"BUYER"}}}) Tj
+T* (Copy data.accessToken. Send it as: Authorization: Bearer <accessToken>) Tj
+T* (TOKEN REFRESH) Tj
+T* (POST /api/v1/auth/refresh) Tj
+T* (Request: {"refreshToken":"<refresh-token>"}) Tj
+T* (Response: 200 login response with rotated accessToken and refreshToken) Tj
+T* (REGISTER BUYER) Tj
+T* (POST /api/v1/auth/register) Tj
+T* (Request: {"fullName":"Test) Tj
+T* (Buyer","email":"buyer@example.com","number":9876543210,"password":"Password123","role":"BUYER"}) Tj
+T* (Response: 201 ApiResponse containing the created user) Tj
+T* (FORGOT / RESET PASSWORD) Tj
+T* (POST /api/v1/auth/forgot-password) Tj
+T* (Request: {"email":"buyer@example.com"}) Tj
+T* (POST /api/v1/auth/reset-password) Tj
+T* (Request: {"token":"<reset-token>","newPassword":"Password123"}) Tj
+T* (COMMON RESPONSE) Tj
+T* ({"success":true,"message":null,"data":{...}}) Tj
+T* (Paginated: {"success":true,"data":[],"page":{"number":0,"size":20,"totalElements":0,"totalPages":0}}) Tj
+T* (HTTP 401 = missing/invalid token; 403 = wrong role; 404 = missing resource; 400/409 = validation or) Tj
+T* (state error) Tj
+T* (TESTING RULES) Tj
+T* (1. Register or login a buyer. 2. Copy accessToken. 3. Add Authorization header.) Tj
+T* (4. Repeat login for SELLER, MEDIATOR and ADMIN accounts.) Tj
+T* (5. Use actual IDs returned by create/register/list APIs.) Tj
+T* (COMPLETE LIVE CONTROLLER ENDPOINT INVENTORY \(115 endpoints\)) Tj
+T* (DELETE /api/v1/account/sessions/{id}) Tj
+T* (Role: Authenticated) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/account/sessions) Tj
+T* (Role: Authenticated) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/banners/{id}) Tj
+T* (Role: ADMIN) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3082 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/admin/banners) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/admin/broadcasts) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/admin/campaigns) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/categories/{id}) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/admin/categories) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/commission/settings) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/commission/settings) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/admin/coupons) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/dashboard) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/design-types/{id}) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/admin/design-types) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/disputes/{id}/resolve) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2902 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/disputes) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/feature-flags/{key}) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/feature-flags) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/featured) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/listings/{id}/status) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/listings) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/orders/{id}) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/orders) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/reports/commission) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/reports/export) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/reports/sales) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2950 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(PUT /api/v1/admin/sellers/{id}/move) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/system/health) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/wholesale/orders/{id}/breakdown) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/wholesale/orders) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/admin/wholesale/rules) Tj
+T* (Role: ADMIN) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/admin/wholesale/rules) Tj
+T* (Role: ADMIN) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/auth/login/otp) Tj
+T* (Role: Public) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/buyer/bulk-quotes/{id}/accept) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/bulk-quotes/{id}) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/bulk-requests) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/bulk-requests) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/coupons/validate) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2973 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/disputes) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/follow/{sellerOrShopId}) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/loyalty) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/occasions) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/orders/{id}/dispute) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/orders/{id}/invoice) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/orders/{id}/messages) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/orders/{id}/messages) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/orders/{id}/review) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/payments/verify) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/payments) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/buyer/quotes/{id}/accept) Tj
+T* (Role: BUYER) Tj
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 3063 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/buyer/quotes/{id}/reject) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/referral) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/buyer/requests/{id}/cancel) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/requests/{id}) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/requests) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/requests) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (DELETE /api/v1/buyer/wishlist/{listingId}) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/buyer/wishlist/{listingId}) Tj
+T* (Role: BUYER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/buyer/wishlist) Tj
+T* (Role: BUYER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/mediator/announcements) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (DELETE /api/v1/mediator/collections/{id}) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/mediator/collections/{id}) Tj
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2989 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/mediator/collections) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/mediator/disputes/{id}/recommend) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/disputes) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/listings) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/orders) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/mediator/promotions) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/reports/commission) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/reports/sales) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/sellers/{id}/performance) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/mediator/shop) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/mediator/shop) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2964 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(POST /api/v1/mediator/wholesale/orders) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/mediator/wholesale/quote) Tj
+T* (Role: MEDIATOR) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/notifications/{id}/read) Tj
+T* (Role: Authenticated) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/notifications/preferences) Tj
+T* (Role: Authenticated) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/notifications/read-all) Tj
+T* (Role: Authenticated) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/notifications) Tj
+T* (Role: Authenticated) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/bulk-pricing) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/home) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/public/payments/webhook) Tj
+T* (Role: Public) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/reviews) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/search/suggest) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/sellers/{id}) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2923 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/shops/{slug}) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/public/shops) Tj
+T* (Role: Public) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/analytics) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/seller/availability) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/seller/bank-details) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/bulk-requests/{id}/quotes) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/bulk-requests) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/earnings) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/seller/listings/{id}/pause) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (DELETE /api/v1/seller/listings/{id}) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/listings) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/orders/{id}/delivery-proof) Tj
+T* (Role: SELLER) Tj
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 3009 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/orders/{id}/messages) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/orders/{id}/messages) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/orders/{id}/progress) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/seller/orders/{id}/status) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/orders/{id}) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/orders) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/payouts) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/promo-codes) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/promo-codes) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/seller/quotes/{id}) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/quotes) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/requests/{id}/quotes) Tj
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 1759 >>
+stream
+BT
+/F1 9 Tf
+42 806 Td
+15 TL
+(Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/requests) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/reviews/{id}/reply) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (POST /api/v1/seller/share-card) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/statements) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (PUT /api/v1/seller/wholesale/orders/{id}/status) Tj
+T* (Role: SELLER) Tj
+T* (Request: JSON body or path/query parameters as shown in the URL; use Swagger to view the DTO schema.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+T* (GET /api/v1/seller/wholesale/orders) Tj
+T* (Role: SELLER) Tj
+T* (Request: no body; supply path variables and query parameters where present.) Tj
+T* (Response: 200/201/204 with ApiResponse envelope or 400/401/403/404/409 on failure.) Tj
+ET
+endstream
+endobj
+xref
+0 26
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000185 00000 n 
+0000000255 00000 n 
+0000000381 00000 n 
+0000003043 00000 n 
+0000003169 00000 n 
+0000006303 00000 n 
+0000006429 00000 n 
+0000009383 00000 n 
+0000009511 00000 n 
+0000012514 00000 n 
+0000012642 00000 n 
+0000015668 00000 n 
+0000015796 00000 n 
+0000018912 00000 n 
+0000019040 00000 n 
+0000022082 00000 n 
+0000022210 00000 n 
+0000025227 00000 n 
+0000025355 00000 n 
+0000028331 00000 n 
+0000028459 00000 n 
+0000031521 00000 n 
+0000031649 00000 n 
+trailer
+<< /Size 26 /Root 1 0 R >>
+startxref
+33461
+%%EOF
